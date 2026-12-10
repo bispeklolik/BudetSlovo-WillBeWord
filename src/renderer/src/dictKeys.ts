@@ -1,22 +1,12 @@
-// Клавиши для диктовки: без левых модификаторов (они испортили бы Ctrl+V
-// вставку), одиночные и правые — то, что редко занято.
-export const DICT_KEYS: { id: string; label: string }[] = [
-  { id: 'F9', label: 'F9' },
-  { id: 'F8', label: 'F8' },
-  { id: 'F6', label: 'F6' },
-  { id: 'F10', label: 'F10' },
-  { id: 'F12', label: 'F12' },
-  { id: 'ControlRight', label: 'Правый Ctrl' },
-  { id: 'AltRight', label: 'Правый Alt' },
-  { id: 'ShiftRight', label: 'Правый Shift' },
-  { id: 'CapsLock', label: 'CapsLock' },
-  { id: 'ScrollLock', label: 'ScrollLock' },
-  { id: 'Pause', label: 'Pause' },
-  { id: 'Insert', label: 'Insert' },
-  { id: 'NumpadAdd', label: 'Num +' },
-  { id: 'NumpadSubtract', label: 'Num −' }
-]
+import { hotkeyLabel } from '../../shared/hotkeys'
 
-export function hotkeyLabel(id: string): string {
-  return DICT_KEYS.find((k) => k.id === id)?.label ?? id
-}
+// Быстрый выбор кнопки диктовки: без левых модификаторов (они испортили бы Ctrl+V
+// вставку), одиночные и правые — то, что редко занято. Любую другую кнопку
+// (клавиатура или мышь) задаёт кнопка «Назначить…» в Настройках.
+// Подписи и проверки — в shared/hotkeys.ts.
+export { hotkeyLabel }
+
+export const DICT_KEYS: { id: string; label: string }[] = [
+  'F9', 'F8', 'F6', 'F10', 'F12', 'ControlRight', 'AltRight', 'ShiftRight', 'CapsLock',
+  'ScrollLock', 'Pause', 'Insert', 'NumpadAdd', 'NumpadSubtract', 'Mouse4', 'Mouse5', 'Mouse3'
+].map((id) => ({ id, label: hotkeyLabel(id) }))

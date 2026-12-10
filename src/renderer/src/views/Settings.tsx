@@ -14,7 +14,7 @@ import {
   searchSettings,
   type SettingsSection
 } from '../../../shared/settingsIndex'
-import { DICT_KEYS } from '../dictKeys'
+import HotkeyPicker from '../components/HotkeyPicker'
 import { showToast, humanError } from '../toast'
 import { MicSelect } from '../components/DictationHistory'
 import ConsentModal from '../components/ConsentModal'
@@ -359,14 +359,12 @@ export default function SettingsPage({
     <>
       <Block title="Диктовка в любое окно">
         <SwitchRow id="dict-enabled" label="Диктовка включена" checked={dict.enabled} onChange={(v) => saveDict({ enabled: v })} />
-        <Row id="dict-hotkey" label="Клавиша">
-          <select className="rate" value={dict.hotkey} onChange={(e) => saveDict({ hotkey: e.target.value })}>
-            {DICT_KEYS.map((k) => (
-              <option key={k.id} value={k.id}>
-                {k.label}
-              </option>
-            ))}
-          </select>
+        <Row
+          id="dict-hotkey"
+          label="Кнопка диктовки"
+          hint="Любая клавиша или кнопка мыши, например боковая. Назначенная кнопка работает только для диктовки: другие программы её не получают."
+        >
+          <HotkeyPicker value={dict.hotkey} onChange={(code) => saveDict({ hotkey: code })} />
         </Row>
         <Row id="dict-mic" label="Микрофон">
           <MicSelect value={dict.micId ?? ''} onChange={(id) => saveDict({ micId: id })} />

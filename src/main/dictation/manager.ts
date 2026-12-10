@@ -665,9 +665,15 @@ export function initDictation(
   hotkeyHook.on('toggle-stop', stopRecording)
   hotkeyHook.on('edit-start', startEdit)
   hotkeyHook.on('edit-stop', stopRecording)
+  // Перехватчик Windows сам проглатывает кнопку вместе с Shift. Сочетание
+  // Electron нужно только в запасном режиме опроса.
+  hotkeyHook.on('hook-mode', (m: string) => {
+    if (m === 'poll') swallowEditCombo()
+  })
 }
 
-// Shift + клавиша диктовки — жест правки. Клавишу опросчик не глотает, и
+// Только в запасном режиме опроса (перехватчик Windows не встал).
+// Shift + клавиша диктовки — жест правки. Опрос клавишу не глотает, и
 // приложение получает, например, Shift+F10 (контекстное меню) — вставка ушла бы
 // туда (ревью волны 6). Поэтому эту пару занимаем пустым глобальным сочетанием:
 // опросчик её по-прежнему видит, а программа на переднем плане — нет.
@@ -700,10 +706,11 @@ export function applyDictationSettings(d: DictationSettings | undefined, v?: Voc
   vocab = v
   pruneDictationAudio()
   hotkeyHook.stop()
+  if (editAccel) globalShortcut.unregister(editAccel)
+  editAccel = ''
   if (cfg.enabled && hotkeyHook.setHotkey(cfg.hotkey)) {
     hotkeyHook.start()
   }
-  swallowEditCombo()
 }
 
 export function stopDictation(): void {

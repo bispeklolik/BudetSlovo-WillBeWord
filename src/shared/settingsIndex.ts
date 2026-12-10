@@ -36,7 +36,7 @@ export const SETTING_ENTRIES: SettingEntry[] = [
   { id: 'about', section: 'general', label: 'О программе', words: 'версия слово лицензия список слов источник' },
   // Диктовка
   { id: 'dict-enabled', section: 'dictation', label: 'Диктовка в любое окно', words: 'включить выключить' },
-  { id: 'dict-hotkey', section: 'dictation', label: 'Клавиша диктовки', words: 'горячая кнопка' },
+  { id: 'dict-hotkey', section: 'dictation', label: 'Кнопка диктовки', words: 'клавиша горячая назначить забиндить мышь боковая колёсико кнопка мыши' },
   { id: 'dict-mic', section: 'dictation', label: 'Микрофон', words: 'устройство звук' },
   { id: 'dict-paste', section: 'dictation', label: 'Вставлять в активное окно', words: 'буфер обмена куда вставлять' },
   { id: 'dict-tail', section: 'dictation', label: 'Дописывать после отпускания клавиши', words: 'хвост задержка мс' },

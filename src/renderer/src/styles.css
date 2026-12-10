@@ -4559,3 +4559,19 @@ select:focus-visible {
   font-size: 11px;
   color: var(--muted);
 }
+
+/* Выбор кнопки диктовки (Настройки → Диктовка) */
+.hotkey-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 340px;
+  text-align: right;
+}
+.hotkey-picker-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
