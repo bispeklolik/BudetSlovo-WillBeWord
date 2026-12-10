@@ -190,7 +190,7 @@ export default function DictationHistory(): React.JSX.Element {
         </div>
       )}
       {!loaded ? null : items.length === 0 ? (
-        <div className="settings-status">Пока пусто. Зажмите клавишу диктовки и скажите что-нибудь.</div>
+        <div className="settings-status">Пока пусто. Зажмите кнопку диктовки и скажите что-нибудь.</div>
       ) : (
         items.map((e, i) => {
           const text = e.text ?? e.polished ?? e.raw

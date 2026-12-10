@@ -129,6 +129,14 @@ describe('скрипт помощника', () => {
     expect(s).toContain('GetAsyncKeyState')
     expect(s).toContain('if ($cmd -eq $null) { exit }')
   })
+  it('перехватчик глотает только после успеха Install; таймаут отменяет его', () => {
+    const s = buildHookScript(hotkeySpec('F9')!)
+    expect(s).toContain('static volatile bool active, cancel;')
+    expect(s).toContain('if (active && k == tvk')
+    expect(s).toContain('if (active && btn != 0')
+    expect(s).toContain('if (r) active = true; else cancel = true;')
+    expect(s).toContain('if (ok && cancel) { UnhookWindowsHookEx(hook); ok = false; }')
+  })
   it('Shift: для правого Shift смотрим левый', () => {
     expect(shiftVk(0xa1)).toBe(0xa0)
     expect(shiftVk(0x78)).toBe(0x10)

@@ -87,6 +87,7 @@ const stub: RendererApi = {
     throw new Error('Голосовая правка доступна только в приложении (Electron)')
   },
   sendDictAudio: async () => {},
+  setDictCapture: () => {},
   sendDictChunk: () => {},
   onDictLive: () => () => {},
   dictHistory: async () => dictLog,

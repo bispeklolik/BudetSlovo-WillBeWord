@@ -47,7 +47,9 @@ export function editComboAccelerator(name: string): string | null {
 // остальное сразу отдаёт дальше (CallNextHookEx), без работы внутри — у Windows
 // на такой перехватчик короткий таймаут. Наши Ctrl+C/Ctrl+V (keybd_event) несут
 // метку MARK и проходят мимо. Если поставить перехватчик не вышло — «HOOK 0»,
-// и работает прежний опрос GetAsyncKeyState (без проглатывания).
+// и работает прежний опрос GetAsyncKeyState (без проглатывания). Проглатывание
+// включается флагом active только после успеха Install; при таймауте ставится
+// cancel — поздно вставший перехватчик снимается и ничего не глотает.
 // 2) Главный цикл берёт события из очереди (или опрашивает) и печатает: при
 // нажатии — зажат ли Shift, и программу на переднем плане: «DOWN <shift 0|1>\t
 // <процесс>\t<заголовок окна>» (UTF-8 — заголовки бывают русскими). Только имя и
@@ -84,6 +86,7 @@ static HookProc proc;
 static System.IntPtr hook;
 static int tvk, text, shiftVk, err, lastTick;
 static bool tmouse, ok, isDown;
+static volatile bool active, cancel;
 static readonly object gate = new object();
 static readonly System.Collections.Generic.Queue<int> q = new System.Collections.Generic.Queue<int>();
 static readonly System.Threading.ManualResetEvent ready = new System.Threading.ManualResetEvent(false);
@@ -117,7 +120,7 @@ static System.IntPtr KeyCb(int code, System.IntPtr w, System.IntPtr l) {
         int fl = Marshal.ReadInt32(l, 8);
         long ex = Marshal.ReadIntPtr(l, 16).ToInt64();
         bool e = (fl & 1) != 0;
-        if (k == tvk && ex != MARK && (text == 0 || (text == 1) == e)) {
+        if (active && k == tvk && ex != MARK && (text == 0 || (text == 1) == e)) {
           if (Note(m == 0x100 || m == 0x104)) return (System.IntPtr)1;
         }
       }
@@ -137,7 +140,7 @@ static System.IntPtr MouseCb(int code, System.IntPtr w, System.IntPtr l) {
         btn = hi == 1 ? 5 : (hi == 2 ? 6 : 0);
         down = (m == 0x20B);
       }
-      if (btn != 0 && btn == tvk) {
+      if (active && btn != 0 && btn == tvk) {
         if (Note(down)) return (System.IntPtr)1;
       }
     }
@@ -151,6 +154,7 @@ static void Pump() {
     ok = hook != System.IntPtr.Zero;
     if (!ok) err = Marshal.GetLastWin32Error();
   } catch { ok = false; err = -1; }
+  if (ok && cancel) { UnhookWindowsHookEx(hook); ok = false; }
   ready.Set();
   if (!ok) return;
   System.IntPtr mem = Marshal.AllocHGlobal(64);
@@ -162,7 +166,9 @@ public static bool Install(int vk, bool mouse, int ext, int shVk) {
   System.Threading.Thread t = new System.Threading.Thread(Pump);
   t.IsBackground = true;
   t.Start();
-  return ready.WaitOne(4000) && ok;
+  bool r = ready.WaitOne(4000) && ok;
+  if (r) active = true; else cancel = true;
+  return r;
 }
 '@
 Add-Type -MemberDefinition $sig -Name KeyPoll -Namespace Win32

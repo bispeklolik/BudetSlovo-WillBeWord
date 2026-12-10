@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { api } from '../api'
 import { checkHotkey, mouseButtonToCode } from '../../../shared/hotkeys'
 import { DICT_KEYS, hotkeyLabel } from '../dictKeys'
 
@@ -35,6 +36,7 @@ export default function HotkeyPicker({
 
   useEffect(() => {
     if (!capturing) return
+    api.setDictCapture(true)
     const stop = (e: Event): void => {
       e.preventDefault()
       e.stopPropagation()
@@ -68,6 +70,7 @@ export default function HotkeyPicker({
     window.addEventListener('auxclick', onOther, true)
     window.addEventListener('contextmenu', onMenu, true)
     return () => {
+      api.setDictCapture(false)
       window.removeEventListener('keydown', onKey, true)
       window.removeEventListener('keyup', stop, true)
       window.removeEventListener('mousedown', onDown, true)

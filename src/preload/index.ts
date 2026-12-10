@@ -91,6 +91,8 @@ const api = {
   sendDictAudio: (data: ArrayBuffer, meta?: { silent?: boolean; error?: string; tooShort?: boolean; id?: number }): Promise<void> =>
     ipcRenderer.invoke('dict:audio', data, meta),
   // Кусок звука во время записи — для текста в плашке (поток), без ответа.
+  // «Назначить…» в Настройках: на время захвата перехватчик кнопки снят.
+  setDictCapture: (on: boolean): void => ipcRenderer.send('dict:capture', on),
   sendDictChunk: (data: ArrayBuffer): void => ipcRenderer.send('dict:chunk', data),
   onDictLive: (cb: (text: string) => void): (() => void) => {
     const h = (_e: unknown, t: string): void => cb(t)

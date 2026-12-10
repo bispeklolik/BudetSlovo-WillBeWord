@@ -63,6 +63,7 @@ export interface RendererApi {
   runPromptAi: (slug: string, system: string) => Promise<string | null>
   transcribeClip: (data: ArrayBuffer) => Promise<string>
   sendDictAudio: (data: ArrayBuffer, meta?: { silent?: boolean; error?: string; tooShort?: boolean; id?: number }) => Promise<void>
+  setDictCapture: (on: boolean) => void
   sendDictChunk: (data: ArrayBuffer) => void
   onDictLive: (cb: (text: string) => void) => () => void
   dictHistory: () => Promise<DictationEntry[]>

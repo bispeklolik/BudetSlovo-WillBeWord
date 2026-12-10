@@ -75,6 +75,7 @@ import { listNotes, saveNote, deleteNote } from './notes/store'
 import {
   initDictation,
   applyDictationSettings,
+  setHotkeyCapture,
   stopDictation,
   onDictationAudio,
   onDictationChunk,
@@ -243,6 +244,7 @@ ipcMain.handle('settings:set', (_e, patch: Partial<Settings>) => {
 
 // Аудио диктовки из renderer → распознать → вставить в активное окно.
 ipcMain.handle('dict:audio', (_e, data: ArrayBuffer, meta?: ClipMeta) => onDictationAudio(data, meta))
+ipcMain.on('dict:capture', (_e, on: boolean) => setHotkeyCapture(!!on))
 ipcMain.on('dict:chunk', (_e, data: ArrayBuffer) => onDictationChunk(data))
 
 // ---------- запись звонков ----------

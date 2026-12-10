@@ -708,7 +708,22 @@ export function applyDictationSettings(d: DictationSettings | undefined, v?: Voc
   hotkeyHook.stop()
   if (editAccel) globalShortcut.unregister(editAccel)
   editAccel = ''
-  if (cfg.enabled && hotkeyHook.setHotkey(cfg.hotkey)) {
+  if (!captureActive && cfg.enabled && hotkeyHook.setHotkey(cfg.hotkey)) {
+    hotkeyHook.start()
+  }
+}
+
+// Пока в Настройках идёт «Назначить…», перехватчик снят: иначе он глотал бы
+// текущую кнопку диктовки, и окно программы её нажатие не увидело бы.
+let captureActive = false
+export function setHotkeyCapture(on: boolean): void {
+  if (captureActive === on) return
+  captureActive = on
+  if (on) {
+    hotkeyHook.stop()
+    if (editAccel) globalShortcut.unregister(editAccel)
+    editAccel = ''
+  } else if (cfg.enabled && hotkeyHook.setHotkey(cfg.hotkey)) {
     hotkeyHook.start()
   }
 }

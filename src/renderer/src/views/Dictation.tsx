@@ -141,7 +141,7 @@ export default function Dictation({ onOpenSettings }: { onOpenSettings: () => vo
     <main className="start-page" data-testid="dictation-page">
       <div className="start-inner dp">
         <h1 className="start-title">Диктовка</h1>
-        <p className="dp-lead">Зажмите клавишу и говорите — текст появится там, где стоит курсор.</p>
+        <p className="dp-lead">Зажмите кнопку диктовки и говорите — текст появится там, где стоит курсор.</p>
 
         <section className="dp-card" aria-label="Состояние диктовки" data-tour="dict-state">
           {dict ? (
@@ -171,7 +171,7 @@ export default function Dictation({ onOpenSettings }: { onOpenSettings: () => vo
               <div className="dp-row" data-tour="dict-key">
                 <Mic size={16} className="dp-ico" aria-hidden="true" />
                 <span className="dp-row-line">
-                  Клавиша: <kbd className="dp-kbd">{hotkeyLabel(dict.hotkey)}</kbd>
+                  Кнопка: <kbd className="dp-kbd">{hotkeyLabel(dict.hotkey)}</kbd>
                 </span>
                 <button className="text-link" onClick={onOpenSettings} data-testid="dict-change-key">
                   Изменить
