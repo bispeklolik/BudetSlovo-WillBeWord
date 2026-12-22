@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { claudeModelName } from '../../../shared/claudeModels'
 import { api } from '../api'
 import { aiEngineLabel, resolveAiEngine } from '../../../shared/aiRouting'
 import { useEscClose } from '../useEscClose'
@@ -54,7 +55,7 @@ export default function PromptLibraryPanel({
     api.getSettings().then((s) => {
       setEngineLabel(
         resolveAiEngine(s, 'notes') === 'claude'
-          ? `Claude (${s.claudeModel ?? 'облако'})`
+          ? claudeModelName(s.claudeModel)
           : aiEngineLabel(s, 'notes')
       )
       setCustom(s.customPrompts ?? [])

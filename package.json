@@ -1,6 +1,6 @@
 {
   "name": "slovo",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Слово — локальный редактор расшифровок аудио (психолог/клиент)",
   "author": "Matvey Bogatyrev <bispeklolik@gmail.com>",

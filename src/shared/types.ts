@@ -108,7 +108,7 @@ export const defaultSettings: Settings = {
   // Для НОВЫХ людей — облачные движки (точнее; замер: Deepgram ~5 % ошибок против ~18 % у локального).
   // Тем, у кого настройки уже сохранены, выбор не меняется — см. settingsMerge.ts.
   aiEngine: 'claude',
-  claudeModel: 'claude-sonnet-4-6',
+  claudeModel: 'claude-sonnet-5-5',
   openrouterModel: 'anthropic/claude-sonnet-5',
   sttEngine: 'deepgram',
   pauseMarkSec: 3,

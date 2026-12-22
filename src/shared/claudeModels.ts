@@ -18,6 +18,13 @@ const MIGRATE: Record<string, string> = {
   'claude-haiku-4-5-20251001': FAST_CLAUDE_MODEL
 }
 
+/** Название модели для человека: «Claude Sonnet 5.5», а не «claude-sonnet-5-5». */
+export function claudeModelName(mdl: string | undefined): string {
+  const id = currentClaudeModel(mdl)
+  const m = /^claude-([a-z]+)-(\d+)(?:-(\d+))?$/.exec(id)
+  return m ? `Claude ${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}${m[3] ? '.' + m[3] : ''}` : id
+}
+
 /** Модель для умных задач: пусто — Sonnet 5.5, старая — её замена 5.5, остальное как есть. */
 export function currentClaudeModel(mdl: string | undefined): string {
   const m = (mdl ?? '').trim()

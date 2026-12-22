@@ -6,7 +6,7 @@ import type { Settings } from './types'
 export type ChecklistId = 'stt' | 'dictation' | 'record' | 'ai' | 'vocab'
 
 export interface ChecklistFacts {
-  settings: Pick<Settings, 'sttKeys' | 'anthropicKey' | 'openrouterKey' | 'vocab'> & Partial<Pick<Settings, 'sttEngine'>>
+  settings: Pick<Settings, 'sttKeys' | 'anthropicKey' | 'openrouterKey' | 'vocab'> & Partial<Pick<Settings, 'sttEngine' | 'aiEngine'>>
   /** Установлен локальный движок расшифровки. */
   localSttInstalled: boolean
   /** Установлен локальный ИИ (Ollama с хотя бы одной моделью). */
@@ -37,11 +37,20 @@ export function buildChecklist(f: ChecklistFacts): ChecklistItem[] {
     : s.sttEngine === 'local'
       ? f.localSttInstalled
       : hasKey(keys[s.sttEngine])
+  // Так же и ИИ: выбран Claude без ключа — «не подключено», даже если на компьютере
+  // стоит локальный ИИ: конспект всё равно не сделается (проход новичка 22.12.2026).
+  const aiDone = !s.aiEngine
+    ? hasKey(s.anthropicKey) || hasKey(s.openrouterKey) || f.localAiInstalled
+    : s.aiEngine === 'claude'
+      ? hasKey(s.anthropicKey)
+      : s.aiEngine === 'openrouter'
+        ? hasKey(s.openrouterKey)
+        : f.localAiInstalled
   return [
     { id: 'stt', label: 'Подключить распознавание', done: sttDone },
     { id: 'dictation', label: 'Попробовать диктовку', done: f.dictations > 0 },
     { id: 'record', label: 'Добавить свою запись', done: f.ownRecords > 0 },
-    { id: 'ai', label: 'Подключить ИИ', done: hasKey(s.anthropicKey) || hasKey(s.openrouterKey) || f.localAiInstalled },
+    { id: 'ai', label: 'Подключить ИИ', done: aiDone },
     { id: 'vocab', label: 'Добавить слова в словарь', done: (s.vocab?.words?.length ?? 0) >= MIN_VOCAB_WORDS }
   ]
 }

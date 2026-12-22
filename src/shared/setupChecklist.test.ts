@@ -26,6 +26,12 @@ describe('buildChecklist', () => {
     expect(done({ ...base, settings: { sttEngine: 'local', sttKeys: { deepgram: 'k' } } }).stt).toBe(false)
     expect(done({ ...base, settings: { sttEngine: 'local' }, localSttInstalled: true }).stt).toBe(true)
   })
+  it('ИИ считается по выбранному движку: Claude без ключа — не готово, даже если стоит локальный', () => {
+    expect(done({ ...base, localAiInstalled: true, settings: { aiEngine: 'claude' } }).ai).toBe(false)
+    expect(done({ ...base, settings: { aiEngine: 'claude', anthropicKey: 'k' } }).ai).toBe(true)
+    expect(done({ ...base, settings: { aiEngine: 'openrouter', anthropicKey: 'k' } }).ai).toBe(false)
+    expect(done({ ...base, localAiInstalled: true, settings: { aiEngine: 'local-llama' } }).ai).toBe(true)
+  })
   it('ИИ: ключ Claude, OpenRouter или локальный', () => {
     expect(done({ ...base, settings: { anthropicKey: 'k' } }).ai).toBe(true)
     expect(done({ ...base, settings: { openrouterKey: 'k' } }).ai).toBe(true)
