@@ -46,7 +46,10 @@ export function deepgramParams(opts?: DeepgramOpts, withTerms = true): URLSearch
     // Deepgram отклоняет). Числа говорящих Deepgram не принимает.
     diarize_model: 'v2',
     punctuate: 'true',
-    smart_format: 'true'
+    smart_format: 'true',
+    // Записи клиентов не отдаём на обучение моделей Deepgram (Model Improvement Program):
+    // флаг нужен в каждом запросе, на цену не влияет (журнал изменений Deepgram, 05.03.2026).
+    mip_opt_out: 'true'
   })
   // filler_words официально только для английского — для русского «как получится».
   if (opts?.verbatim) params.set('filler_words', 'true')

@@ -49,6 +49,7 @@ describe('параметры запроса Deepgram (Nova-3, 11.11.2026)', () =
     expect(p.get('model')).toBe('nova-3')
     expect(p.get('language')).toBe('ru')
     expect(p.get('diarize_model')).toBe('v2')
+    expect(p.get('mip_opt_out')).toBe('true') // записи клиентов не идут на обучение
     expect(p.has('diarize')).toBe(false) // оба параметра сразу Deepgram отклоняет
     expect(p.getAll('keyterm')).toEqual(['психотерапия', 'тревожность'])
     expect(p.has('keywords')).toBe(false) // с Nova-3 не работает

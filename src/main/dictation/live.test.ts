@@ -8,6 +8,7 @@ describe('поток Deepgram', () => {
     const u = new URL(deepgramLiveUrl())
     expect(u.protocol).toBe('wss:')
     expect(u.searchParams.get('model')).toBe('nova-3')
+    expect(u.searchParams.get('mip_opt_out')).toBe('true')
     expect(u.searchParams.get('language')).toBe('ru')
     expect(u.searchParams.get('interim_results')).toBe('true')
     expect(u.searchParams.has('encoding')).toBe(false)

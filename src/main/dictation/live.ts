@@ -35,7 +35,8 @@ export function deepgramLiveUrl(): string {
     interim_results: 'true',
     smart_format: 'true',
     punctuate: 'true',
-    endpointing: '300'
+    endpointing: '300',
+    mip_opt_out: 'true' // речь не идёт на обучение моделей Deepgram — как и в stt/deepgram.ts
   })
   return `wss://api.deepgram.com/v1/listen?${p.toString()}`
 }

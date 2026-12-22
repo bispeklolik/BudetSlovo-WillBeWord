@@ -92,7 +92,8 @@ async function sttTranscribe(file: File, engine: SttId, key: string): Promise<Me
       // diarize=true устарел (разделитель v1); diarize_model=v2 — новый, совместим с Nova-1/2/3.
       diarize_model: 'v2',
       punctuate: 'true',
-      smart_format: 'true'
+      smart_format: 'true',
+      mip_opt_out: 'true' // запись не идёт на обучение моделей Deepgram
     })
     const res = await fetch(`https://api.deepgram.com/v1/listen?${params}`, {
       method: 'POST',
